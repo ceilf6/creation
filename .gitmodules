@@ -1,0 +1,9 @@
+[submodule "game"]
+	path = game
+	url = https://github.com/ceilf6/game.git
+[submodule "music"]
+	path = music
+	url = https://github.com/ceilf6/music.git
+[submodule "paper"]
+	path = paper
+	url = https://github.com/ceilf6/paper.git
