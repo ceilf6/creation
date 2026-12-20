@@ -2,7 +2,7 @@
 
 本仓库聚合 `game`（游戏创作）、`music`（音乐创作）、`paper`（学术研究）三个子仓库。跨创作领域的共性方法论与关键边界记录于 [`docs/adr/`](docs/adr/README.md)。
 
-## 核心工作流原则：前期 Vibe 找感觉，摸出规律后再切入 Harness Loop 深挖
+## 核心工作流原则（默认适用 `game` 与 `music`）：前期 Vibe 找感觉，摸出规律后再切入 Harness Loop 深挖
 
 详见 [ADR-0001](docs/adr/0001-vibe-first-then-harness-loop.md)：
 
@@ -12,4 +12,4 @@
 
 ## 跨子仓生效说明
 
-由于 `agy`、`claude`、`codex` 默认从当前会话工作目录向上查找规则至最近的 `.git` 根目录即停止，在独立打开 `game`、`music`、`paper` 子仓库会话时，**不会自动越过 `.git` 边界读取本总仓文件**。要让本总仓的 ADR 在子仓会话中生效，需在各子仓的 `AGENTS.md`（或本机全局规则 `~/.gemini/config/GEMINI.md`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`）中保留对本总仓方法论的摘要或路径指引。
+由于 `agy`、`claude`、`codex` 默认从当前会话工作目录向上查找规则至最近的 `.git` 根目录即停止，在独立打开子仓库会话时不会自动越过 `.git` 边界读取本总仓文件。本机统一全局规则（`~/.agents/AGENTS.md`，软链同步至 `GEMINI.md` / `CLAUDE.md` / `AGENTS.md`）与 `game`、`music` 的 `AGENTS.md` 已显式路由至本总仓 `docs/adr/`。
